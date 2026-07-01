@@ -43,6 +43,75 @@ body {
     radial-gradient(ellipse at 80% 90%, rgba(45,106,106,0.03) 0%, transparent 50%);
 }
 
+/* ── Login Screen ── */
+.login-overlay {
+  position: fixed; inset: 0;
+  background: var(--paper);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000;
+  background-image:
+    radial-gradient(ellipse at 30% 20%, rgba(200,144,62,0.04) 0%, transparent 50%),
+    radial-gradient(ellipse at 70% 80%, rgba(45,106,106,0.04) 0%, transparent 50%);
+}
+.login-card {
+  background: var(--card);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow), 0 4px 24px rgba(60,40,20,0.08);
+  padding: 2.5rem 2rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+.login-card .brand-dot {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--accent-teal);
+  margin: 0 auto 0.8rem;
+}
+.login-card h1 {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 1.4rem; font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.2rem;
+}
+.login-card .subtitle {
+  font-size: 0.75rem; color: var(--muted);
+  letter-spacing: 0.04em;
+  margin-bottom: 1.5rem;
+}
+.login-form-group {
+  text-align: left; margin-bottom: 1rem;
+}
+.login-form-group label {
+  display: block; font-size: 0.72rem; font-weight: 600;
+  color: var(--ink2); margin-bottom: 0.3rem; letter-spacing: 0.04em;
+}
+.login-form-group select,
+.login-form-group input {
+  width: 100%; padding: 0.6rem 0.9rem;
+  border: 1px solid var(--rule); border-radius: var(--radius-sm);
+  font-size: 0.9rem; font-family: inherit; background: #fff;
+  color: var(--ink); transition: border-color 0.2s;
+}
+.login-form-group select:focus,
+.login-form-group input:focus {
+  outline: none; border-color: var(--accent-teal-dim);
+}
+.login-error {
+  font-size: 0.75rem; color: var(--red-soft);
+  margin-top: 0.5rem; min-height: 1.2em;
+}
+.btn-login {
+  width: 100%; padding: 0.7rem; margin-top: 0.5rem;
+  border: none; border-radius: 100px;
+  background: var(--accent-teal); color: #fff;
+  font-size: 0.9rem; font-weight: 600;
+  font-family: inherit; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-login:hover { background: #256565; }
+.btn-login:disabled { opacity: 0.5; cursor: not-allowed; }
+
 /* ── Header ── */
 .site-header {
   background: rgba(255,254,249,0.94);
@@ -53,13 +122,27 @@ body {
 }
 .header-inner {
   max-width: 960px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: space-between;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
 }
 .header-brand { display: flex; align-items: center; gap: 0.5rem; }
 .header-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent-teal); }
 .header-title { font-family: 'Noto Serif SC', serif; font-size: 1rem; font-weight: 700; letter-spacing: 0.02em; }
 .header-sub  { font-size: 0.7rem; color: var(--muted); letter-spacing: 0.04em; }
-.header-actions { display: flex; gap: 0.5rem; }
+.header-actions { display: flex; gap: 0.5rem; align-items: center; }
+.header-user {
+  display: flex; align-items: center; gap: 0.5rem;
+  font-size: 0.78rem; color: var(--ink2);
+}
+.header-user .user-name { font-weight: 600; color: var(--ink); }
+.header-user .user-role {
+  font-size: 0.65rem; background: var(--accent-teal);
+  color: #fff; padding: 0.15rem 0.55rem; border-radius: 100px;
+  font-weight: 500;
+}
+.header-user .user-org {
+  font-size: 0.65rem; background: var(--paper2);
+  color: var(--ink2); padding: 0.15rem 0.55rem; border-radius: 100px;
+}
 .btn-sm {
   padding: 0.4rem 0.9rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600;
   font-family: inherit; cursor: pointer; transition: all 0.2s; border: none;
@@ -68,6 +151,8 @@ body {
 .btn-refresh:hover { background: #256565; }
 .btn-export { background: var(--card); color: var(--ink2); border: 1px solid var(--rule); }
 .btn-export:hover { border-color: var(--accent-teal-dim); color: var(--accent-teal); }
+.btn-logout { background: transparent; color: var(--red-soft); border: 1px solid var(--red-soft); }
+.btn-logout:hover { background: var(--red-bg); }
 
 /* ── Main ── */
 main { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
@@ -193,12 +278,43 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
+/* ── Hidden State ── */
+.hidden { display: none !important; }
+
 /* ── Animations ── */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .record-card { animation: fadeUp 0.3s ease both; }
 </style>
 </head>
 <body>
+
+<!-- ═══════════ Login Screen ═══════════ -->
+<div class="login-overlay" id="login-screen">
+  <div class="login-card">
+    <div class="brand-dot"></div>
+    <h1>心智家园 · 管理看板</h1>
+    <p class="subtitle">请登录后查看数据</p>
+    <div class="login-form-group">
+      <label for="login-org">所属机构</label>
+      <select id="login-org">
+        <option value="">加载中…</option>
+      </select>
+    </div>
+    <div class="login-form-group">
+      <label for="login-name">姓名</label>
+      <input type="text" id="login-name" placeholder="请输入姓名" autocomplete="name">
+    </div>
+    <div class="login-form-group">
+      <label for="login-pin">密码（PIN）</label>
+      <input type="password" id="login-pin" placeholder="4位数字密码" maxlength="4" inputmode="numeric" pattern="[0-9]*" autocomplete="current-password">
+    </div>
+    <div class="login-error" id="login-error"></div>
+    <button class="btn-login" id="btn-login" onclick="doLogin()">登 录</button>
+  </div>
+</div>
+
+<!-- ═══════════ Main App (hidden until login) ═══════════ -->
+<div id="app-content" class="hidden">
 
 <header class="site-header">
   <div class="header-inner">
@@ -210,8 +326,14 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
       </div>
     </div>
     <div class="header-actions">
+      <div class="header-user">
+        <span class="user-name" id="user-name-display"></span>
+        <span class="user-org" id="user-org-display"></span>
+        <span class="user-role" id="user-role-display"></span>
+      </div>
       <button class="btn-sm btn-refresh" onclick="loadAll()">⟳ 刷新</button>
       <button class="btn-sm btn-export" onclick="exportCSV()">↓ 导出 CSV</button>
+      <button class="btn-sm btn-logout" onclick="doLogout()">退出</button>
     </div>
   </div>
 </header>
@@ -251,20 +373,150 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
   </div>
 </main>
 
-<script>
-// ═══════════ State ═══════════
-let sopRecords = [];
-let partnerRecords = [];
+</div>
 
+<script>
+// ═══════════ Constants ═══════════
 // 云端 SCF 中继地址（24小时在线，电脑关机也可用）
 const SCF_URL = 'https://1430780242-3fy7xopyvy.ap-shanghai.tencentscf.com';
 
+// ═══════════ State ═══════════
+let sopRecords = [];
+let partnerRecords = [];
+let authToken = null;
+let currentUser = null; // { token, role, org, name }
+
+// ── Role Display Mapping ──
+const ROLE_LABEL = {
+  super_admin: '总管理员',
+  org_admin: '机构负责人',
+  member: '普通成员'
+};
+
+// ═══════════ Auth ═══════════
+function checkAuth() {
+  const stored = localStorage.getItem('xzjy_admin_auth');
+  if (stored) {
+    try {
+      const parsed = JSON.parse(stored);
+      if (parsed.token) {
+        authToken = parsed.token;
+        currentUser = parsed;
+        return true;
+      }
+    } catch(e) {}
+  }
+  return false;
+}
+
+function showLoginScreen() {
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('app-content').classList.add('hidden');
+  loadOrgsForLogin();
+}
+
+function showAppScreen() {
+  document.getElementById('login-screen').classList.add('hidden');
+  document.getElementById('app-content').classList.remove('hidden');
+
+  // Show user info
+  document.getElementById('user-name-display').textContent = currentUser.name || '';
+  document.getElementById('user-org-display').textContent = currentUser.org || '';
+  document.getElementById('user-role-display').textContent = ROLE_LABEL[currentUser.role] || currentUser.role || '';
+}
+
+async function loadOrgsForLogin() {
+  try {
+    const resp = await fetch(SCF_URL + '/partners');
+    const data = await resp.json();
+    const partners = data.partners || [];
+    // Extract unique organizations
+    const orgs = [...new Set(partners.map(p => p.company || '').filter(Boolean))].sort();
+    let html = '<option value="">请选择机构</option>';
+    orgs.forEach(o => { html += `<option value="${o}">${o}</option>`; });
+    document.getElementById('login-org').innerHTML = html;
+  } catch(e) {
+    document.getElementById('login-org').innerHTML = '<option value="">加载失败</option>';
+  }
+}
+
+async function doLogin() {
+  const org = document.getElementById('login-org').value.trim();
+  const name = document.getElementById('login-name').value.trim();
+  const pin = document.getElementById('login-pin').value.trim();
+  const errEl = document.getElementById('login-error');
+  const btn = document.getElementById('btn-login');
+
+  errEl.textContent = '';
+
+  if (!org) { errEl.textContent = '请选择所属机构'; return; }
+  if (!name) { errEl.textContent = '请输入姓名'; return; }
+  if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) { errEl.textContent = '请输入4位数字PIN'; return; }
+
+  btn.disabled = true;
+  btn.textContent = '登录中…';
+
+  try {
+    const resp = await fetch(SCF_URL + '/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ org, name, pin })
+    });
+    const data = await resp.json();
+
+    if (!data.ok) {
+      errEl.textContent = data.error || '登录失败，请检查信息是否正确';
+      btn.disabled = false;
+      btn.textContent = '登 录';
+      return;
+    }
+
+    // Store auth info
+    currentUser = {
+      token: data.token,
+      role: data.role,
+      org: data.org,
+      name: data.name
+    };
+    authToken = data.token;
+    localStorage.setItem('xzjy_admin_auth', JSON.stringify(currentUser));
+
+    showAppScreen();
+    loadAll();
+  } catch(e) {
+    errEl.textContent = '网络错误：' + e.message;
+    btn.disabled = false;
+    btn.textContent = '登 录';
+  }
+}
+
+function doLogout() {
+  localStorage.removeItem('xzjy_admin_auth');
+  authToken = null;
+  currentUser = null;
+  sopRecords = [];
+  partnerRecords = [];
+  showLoginScreen();
+}
+
+// Support Enter key on PIN field
+document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('login-pin').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') doLogin();
+  });
+  document.getElementById('login-name').addEventListener('keydown', function(e) {
+    if (e.key === 'Enter') document.getElementById('login-pin').focus();
+  });
+});
+
 // ═══════════ Fetch ═══════════
 async function loadAll() {
+  if (!authToken) return;
   showToast('刷新中…');
   try {
     const [sopRes, partnerRes] = await Promise.all([
-      fetch(SCF_URL + '/sop-records'), fetch(SCF_URL + '/partner-records')
+      fetch(SCF_URL + '/sop-records?token=' + encodeURIComponent(authToken)),
+      fetch(SCF_URL + '/partner-records?token=' + encodeURIComponent(authToken))
     ]);
     const sopJson = await sopRes.json();
     const partnerJson = await partnerRes.json();
@@ -543,9 +795,19 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 });
 
 // ═══════════ Init ═══════════
-loadAll();
-// Auto-refresh every 2 min
-setInterval(loadAll, 120000);
+(function init() {
+  if (checkAuth()) {
+    showAppScreen();
+    loadAll();
+  } else {
+    showLoginScreen();
+  }
+})();
+
+// Auto-refresh every 2 min (only when logged in)
+setInterval(function() {
+  if (authToken) loadAll();
+}, 120000);
 </script>
 </body>
 </html>

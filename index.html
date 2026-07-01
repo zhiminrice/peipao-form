@@ -555,6 +555,62 @@ body {
 }
 .btn-export:hover { border-color: var(--accent-teal-dim); color: var(--accent-teal); }
 
+/* ── Searchable Dropdown ── */
+.search-dropdown {
+  position: relative;
+  width: 100%;
+}
+.search-dropdown input {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  font-size: 0.85rem;
+  font-family: inherit;
+  color: var(--ink);
+  background: #fff;
+  transition: var(--transition);
+}
+.search-dropdown input:focus {
+  outline: none;
+  border-color: var(--accent-teal-dim);
+  box-shadow: 0 0 0 3px rgba(45,106,106,0.08);
+}
+.search-dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-lg);
+  z-index: 50;
+  display: none;
+}
+.search-dropdown-list.show {
+  display: block;
+}
+.search-dropdown-item {
+  padding: 0.55rem 0.8rem;
+  font-size: 0.82rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: background 0.1s;
+}
+.search-dropdown-item:hover,
+.search-dropdown-item.active {
+  background: rgba(45,106,106,0.08);
+  color: var(--accent-teal);
+}
+.search-dropdown-item.no-match {
+  color: var(--muted);
+  cursor: default;
+  pointer-events: none;
+}
+
 /* ── Footer ── */
 .site-footer {
   text-align: center;
@@ -644,9 +700,10 @@ body {
       <div class="meta-row">
         <div class="field-group"><label>开课日期</label><input type="date" id="sop-date"></div>
         <div class="field-group"><label>课程名称</label>
-          <select id="sop-course" style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--rule);border-radius:var(--radius-sm);font-size:0.85rem;font-family:inherit;background:#fff;">
-            <option value="">请选择</option><option value="生命一阶">生命一阶</option><option value="心转一阶">心转一阶</option><option value="其他">其他</option>
-          </select>
+          <div class="search-dropdown" id="sop-course-dropdown">
+            <input type="text" id="sop-course" placeholder="搜索并选择课程..." autocomplete="off">
+            <div class="search-dropdown-list" id="sop-course-list"></div>
+          </div>
         </div>
       </div>
       <div class="meta-row">
@@ -788,6 +845,14 @@ body {
           </div>
           <input type="hidden" id="partner-month">
         </div>
+        <div class="field-group"><label>选择课程</label>
+          <div class="search-dropdown" id="partner-course-dropdown">
+            <input type="text" id="partner-course" placeholder="搜索并选择课程..." autocomplete="off">
+            <div class="search-dropdown-list" id="partner-course-list"></div>
+          </div>
+        </div>
+      </div>
+      <div class="meta-row">
         <div class="field-group"><label>所属机构</label>
           <select id="partner-org-select" onchange="onOrgChange()" style="width:100%;padding:0.6rem 0.8rem;border:1px solid var(--rule);border-radius:var(--radius-sm);font-size:0.85rem;font-family:inherit;background:#fff;">
             <option value="">-- 请先选择机构 --</option>
@@ -1182,6 +1247,7 @@ function collectPartnerData() {
     month: document.getElementById('partner-month').value,
     name: nameEl.value,
     org: orgEl ? orgEl.value : '',
+    _course: document.getElementById('partner-course').value,
     classes: document.getElementById('partner-classes').value,
     students: document.getElementById('partner-students').value,
     note: document.getElementById('partner-note').value,
@@ -1256,7 +1322,7 @@ function renderPartnerHistory() {
     const total = vals.length;
     return `<div class="history-item" onclick="loadPartner(${idx})">
       <div class="history-info">
-        <div class="history-date">📅 ${h.month} · ${h.org||'未填机构'} · ${h.classes||0}次开课</div>
+        <div class="history-date">📅 ${h.month} · ${h._course||h.org||'未填机构'} · ${h.classes||0}次开课</div>
         <div class="history-meta">${h.submittedAt ? new Date(h.submittedAt).toLocaleString('zh-CN') : ''}</div>
       </div>
       <div class="history-badge">${done}/${total} 做到</div>
@@ -1324,6 +1390,7 @@ function loadPartner(idx) {
   document.getElementById('partner-classes').value = h.classes || '';
   document.getElementById('partner-students').value = h.students || '';
   document.getElementById('partner-note').value = h.note || '';
+  document.getElementById('partner-course').value = h._course || '';
   document.getElementById('partner-events').value = h.events || '';
   document.getElementById('partner-best').value = h.best || '';
   document.getElementById('partner-blocker').value = h.blocker || '';
@@ -1362,6 +1429,7 @@ function resetPartner() {
   document.getElementById('partner-year').value = '';
   document.getElementById('partner-month-select').value = '';
   document.getElementById('partner-month').value = '';
+  document.getElementById('partner-course').value = '';
   document.querySelectorAll('#panel-partner .self-eval-row').forEach(row => {
     row.querySelectorAll('.radio-btn').forEach(b => b.className = 'radio-btn');
     const note = row.querySelector('.self-note');
@@ -1389,11 +1457,11 @@ function exportSOP() {
 function exportPartner() {
   const history = JSON.parse(localStorage.getItem('xzjy_partner_history') || '[]');
   if (!history.length) { showToast('暂无数据可导出'); return; }
-  let csv = '月份,机构,开课次数,学员数,做到,总数,提交时间\n';
+  let csv = '月份,课程,机构,开课次数,学员数,做到,总数,提交时间\n';
   history.forEach(h => {
     const vals = Object.values(h.evals);
     const done = vals.filter(v => v.value === 'do').length;
-    csv += `${h.month},${h.org},${h.classes},${h.students},${done},${vals.length},${h.submittedAt}\n`;
+    csv += `${h.month},${h._course||''},${h.org},${h.classes},${h.students},${done},${vals.length},${h.submittedAt}\n`;
   });
   downloadCSV(csv, '合作伙伴反馈.csv');
 }
@@ -1523,6 +1591,47 @@ document.querySelectorAll('.tab-btn').forEach(btn => {
 //  LOAD PARTNER LIST (cascading: org → name)
 // ═══════════════════════════════════════
 let partnerData = [];
+let courseList = [];
+
+async function loadCourseList() {
+  try {
+    const res = await fetch(SCF_URL + '/courses');
+    const result = await res.json();
+    courseList = result.courses || [];
+    setupCourseDropdown('sop-course', 'sop-course-list');
+    setupCourseDropdown('partner-course', 'partner-course-list');
+  } catch(e) { console.error('Failed to load course list', e); }
+}
+
+function setupCourseDropdown(inputId, listId) {
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  if (!input || !list) return;
+
+  function renderList(filter) {
+    const f = (filter || '').trim().toLowerCase();
+    const filtered = f ? courseList.filter(c => c.toLowerCase().includes(f)) : courseList;
+    list.innerHTML = filtered.length
+      ? filtered.map(c => '<div class="search-dropdown-item" data-value="' + c.replace(/"/g,'&quot;') + '">' + c + '</div>').join('')
+      : '<div class="search-dropdown-item no-match">无匹配课程，可手动输入</div>';
+    list.classList.add('show');
+  }
+
+  input.addEventListener('focus', function() { renderList(this.value); });
+  input.addEventListener('input', function() { renderList(this.value); });
+  input.addEventListener('blur', function() {
+    setTimeout(function() { list.classList.remove('show'); }, 200);
+  });
+
+  list.addEventListener('mousedown', function(e) {
+    e.preventDefault(); // prevent blur before click
+    var item = e.target.closest('.search-dropdown-item');
+    if (item && item.dataset.value) {
+      input.value = item.dataset.value;
+      list.classList.remove('show');
+    }
+  });
+}
 
 async function loadPartnerList() {
   try {
@@ -1614,6 +1723,7 @@ renderPartnerHistory();
 updateSOPProgress();
 updatePartnerProgress();
 loadPartnerList();
+loadCourseList();
 </script>
 </body>
 </html>
