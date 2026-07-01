@@ -1597,7 +1597,8 @@ async function loadCourseList() {
   try {
     const res = await fetch(SCF_URL + '/courses');
     const result = await res.json();
-    courseList = result.courses || [];
+    // courses 是 [{id, series, level, session, date, ...}]，提取 id 列表
+    courseList = (result.courses || []).map(c => c.id || c);
     setupCourseDropdown('sop-course', 'sop-course-list');
     setupCourseDropdown('partner-course', 'partner-course-list');
   } catch(e) { console.error('Failed to load course list', e); }
