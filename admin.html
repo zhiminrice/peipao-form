@@ -267,6 +267,14 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
 }
 .empty-state .icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
 .empty-state p { font-size: 0.9rem; }
+.empty-state .empty-link {
+  display: inline-block; margin-top: 0.75rem;
+  padding: 0.5rem 1.2rem; border-radius: 100px;
+  background: var(--accent-teal); color: #fff;
+  font-size: 0.82rem; font-weight: 600;
+  text-decoration: none; transition: background 0.2s;
+}
+.empty-state .empty-link:hover { background: #256565; }
 
 /* ── Toast ── */
 .toast {
@@ -284,6 +292,168 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
 /* ── Animations ── */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 .record-card { animation: fadeUp 0.3s ease both; }
+
+/* ═══════════ NEW: Org Group View ═══════════ */
+.view-toggle {
+  display: flex; gap: 0.4rem; margin-bottom: 1rem;
+}
+.view-toggle-btn {
+  padding: 0.35rem 0.8rem; border-radius: 100px; border: 1px solid var(--rule);
+  background: var(--card); font-size: 0.75rem; font-weight: 500; color: var(--ink2);
+  cursor: pointer; white-space: nowrap; font-family: inherit; transition: all 0.2s;
+}
+.view-toggle-btn.active { background: var(--accent-teal); border-color: var(--accent-teal); color: #fff; font-weight: 600; }
+
+.org-summary-card {
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin-bottom: 0.75rem; box-shadow: var(--shadow);
+  cursor: pointer; transition: border-color 0.2s;
+}
+.org-summary-card:hover { border-color: var(--accent-teal-dim); }
+.org-summary-card.expanded { border-color: var(--accent-teal); }
+.org-summary-header {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.org-summary-header h4 {
+  font-family: 'Noto Serif SC', serif; font-size: 0.95rem; font-weight: 700;
+  color: var(--ink);
+}
+.org-summary-header .expand-icon {
+  font-size: 0.82rem; color: var(--muted); transition: transform 0.2s;
+}
+.org-summary-card.expanded .expand-icon { transform: rotate(180deg); }
+.org-summary-stats {
+  display: flex; gap: 1.25rem; margin-top: 0.5rem; font-size: 0.78rem; color: var(--ink2);
+}
+.org-summary-stats span { display: flex; align-items: center; gap: 0.25rem; }
+.org-detail-records {
+  margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--rule);
+}
+
+/* ═══════════ NEW: Member Ranking ═══════════ */
+.ranking-section {
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+}
+.ranking-section h4 {
+  font-family: 'Noto Serif SC', serif; font-size: 0.9rem; font-weight: 700;
+  color: var(--accent-teal); margin-bottom: 0.75rem;
+}
+.ranking-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  padding: 0.5rem 0; border-bottom: 1px dotted var(--rule);
+  font-size: 0.82rem;
+}
+.ranking-item:last-child { border-bottom: none; }
+.ranking-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.72rem; font-weight: 700; flex-shrink: 0;
+  background: var(--paper2); color: var(--ink2);
+}
+.ranking-num.top1 { background: var(--accent-gold); color: #fff; }
+.ranking-num.top2 { background: var(--accent-teal-dim); color: #fff; }
+.ranking-num.top3 { background: var(--accent-warm); color: #fff; }
+.ranking-name { flex: 1; font-weight: 500; }
+.ranking-bar-wrap {
+  width: 120px; height: 8px; background: var(--paper2);
+  border-radius: 100px; overflow: hidden; flex-shrink: 0;
+}
+.ranking-bar {
+  height: 100%; border-radius: 100px;
+  background: var(--accent-teal); transition: width 0.4s ease;
+}
+.ranking-pct { font-weight: 600; color: var(--accent-teal); min-width: 40px; text-align: right; }
+
+/* ═══════════ NEW: Personal Trend (Pure CSS Bar Chart) ═══════════ */
+.trend-section {
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius);
+  padding: 1rem 1.25rem; margin-bottom: 1rem; box-shadow: var(--shadow);
+}
+.trend-section h4 {
+  font-family: 'Noto Serif SC', serif; font-size: 0.9rem; font-weight: 700;
+  color: var(--accent-teal); margin-bottom: 0.75rem;
+}
+.trend-chart { display: flex; align-items: flex-end; gap: 0.75rem; height: 120px; padding-top: 0.5rem; }
+.trend-col { display: flex; flex-direction: column; align-items: center; flex: 1; gap: 0.3rem; }
+.trend-bar-wrap {
+  width: 100%; height: 90px; background: var(--paper2);
+  border-radius: 6px 6px 0 0; display: flex; align-items: flex-end; overflow: hidden;
+}
+.trend-bar {
+  width: 100%; border-radius: 6px 6px 0 0;
+  background: linear-gradient(180deg, var(--accent-teal), var(--accent-teal-dim));
+  transition: height 0.4s ease; min-height: 2px;
+}
+.trend-label { font-size: 0.65rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.trend-value { font-size: 0.68rem; font-weight: 600; color: var(--accent-teal); }
+
+/* ═══════════ NEW: History Panel ═══════════ */
+.history-toggle {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font-size: 0.75rem; color: var(--accent-teal-dim);
+  cursor: pointer; margin-top: 0.5rem; padding: 0.2rem 0;
+  border: none; background: none; font-family: inherit;
+  transition: color 0.2s;
+}
+.history-toggle:hover { color: var(--accent-teal); text-decoration: underline; }
+.history-panel {
+  display: none; margin-top: 0.75rem; padding-top: 0.75rem;
+  border-top: 1px dashed var(--rule);
+}
+.history-panel.show { display: block; }
+.history-panel h5 {
+  font-size: 0.78rem; font-weight: 700; color: var(--accent-teal);
+  margin-bottom: 0.5rem;
+}
+.history-item {
+  background: var(--paper2); border-radius: var(--radius-sm);
+  padding: 0.6rem 0.8rem; margin-bottom: 0.4rem;
+  font-size: 0.78rem; color: var(--ink2);
+  border-left: 3px solid var(--rule);
+}
+.history-item.latest { border-left-color: var(--green); }
+.history-item .hist-ver {
+  font-weight: 600; color: var(--ink); margin-bottom: 0.15rem;
+}
+.history-item .hist-ver span { font-weight: 400; color: var(--muted); margin-left: 0.4rem; }
+.history-item .hist-summary { color: var(--muted); font-size: 0.72rem; margin-top: 0.15rem; }
+
+/* ═══════════ NEW: Refresh Indicator ═══════════ */
+.refresh-indicator {
+  font-size: 0.72rem; color: var(--accent-teal-dim);
+  opacity: 0; transition: opacity 0.3s;
+  margin-left: 0.3rem;
+}
+.refresh-indicator.show { opacity: 1; }
+
+/* ═══════════ NEW: Export Org Summary Button ═══════════ */
+.btn-export-org {
+  background: var(--card); color: var(--accent-gold); border: 1px solid var(--accent-gold);
+  padding: 0.4rem 0.9rem; border-radius: 100px; font-size: 0.75rem; font-weight: 600;
+  font-family: inherit; cursor: pointer; transition: all 0.2s;
+}
+.btn-export-org:hover { background: var(--accent-gold); color: #fff; }
+
+/* ═══════════ NEW: Mobile Card Flow (for table replacements) ═══════════ */
+@media (max-width: 600px) {
+  .table-wrap table { display: none; }
+  .table-card-flow { display: block !important; }
+}
+.table-card-flow { display: none; }
+.table-card-item {
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--radius-sm);
+  padding: 0.75rem; margin-bottom: 0.5rem; font-size: 0.78rem;
+}
+.table-card-item .tc-label { font-size: 0.68rem; color: var(--muted); }
+.table-card-item .tc-value { color: var(--ink); margin-bottom: 0.25rem; }
+
+/* ═══════════ NEW: Mobile Header ═══════════ */
+@media (max-width: 600px) {
+  .header-user .user-org { display: none; }
+  .header-actions .btn-export,
+  .header-actions .btn-export-org { display: none; }
+}
 </style>
 </head>
 <body>
@@ -297,7 +467,7 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
     <div class="login-form-group">
       <label for="login-org">所属机构</label>
       <select id="login-org">
-        <option value="">加载中…</option>
+        <option value="">加载中...</option>
       </select>
     </div>
     <div class="login-form-group">
@@ -331,8 +501,12 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
         <span class="user-org" id="user-org-display"></span>
         <span class="user-role" id="user-role-display"></span>
       </div>
-      <button class="btn-sm btn-refresh" onclick="loadAll()">⟳ 刷新</button>
-      <button class="btn-sm btn-export" onclick="exportCSV()">↓ 导出 CSV</button>
+      <button class="btn-sm btn-refresh" onclick="loadAll()" id="btn-refresh">
+        <span id="refresh-label">⟳ 刷新</span>
+        <span class="refresh-indicator" id="refresh-indicator"></span>
+      </button>
+      <button class="btn-sm btn-export" onclick="exportFilteredCSV()">↓ 导出 CSV</button>
+      <button class="btn-sm btn-export-org hidden" id="btn-export-org" onclick="exportOrgSummary()">↓ 导出机构汇总</button>
       <button class="btn-sm btn-logout" onclick="doLogout()">退出</button>
     </div>
   </div>
@@ -351,25 +525,41 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
   <!-- SOP Panel -->
   <div class="panel active" id="panel-sop">
     <div class="stats-row" id="sop-stats"></div>
-    <div class="filter-row">
+    <!-- View Toggle: only for super_admin -->
+    <div class="view-toggle hidden" id="sop-view-toggle">
+      <button class="view-toggle-btn active" data-view="group" onclick="switchSOPView('group')">按机构分组</button>
+      <button class="view-toggle-btn" data-view="list" onclick="switchSOPView('list')">平铺列表</button>
+    </div>
+    <div class="filter-row" id="sop-filter-row">
       <span class="filter-label">筛选：</span>
       <select id="sop-filter-course" onchange="renderSOP()"><option value="">全部课程</option></select>
       <select id="sop-filter-month" onchange="renderSOP()"><option value="">全部月份</option></select>
       <select id="sop-filter-person" onchange="renderSOP()" style="min-width:100px;"><option value="">全部执行人</option></select>
-      <input type="text" id="sop-filter-name" placeholder="搜索学员姓名…" oninput="renderSOP()" style="flex:1;min-width:120px;">
+      <input type="text" id="sop-filter-name" placeholder="搜索学员姓名..." oninput="renderSOP()" style="flex:1;min-width:120px;">
     </div>
-    <div id="sop-list"><div class="empty-state"><div class="icon">📋</div><p>加载中…</p></div></div>
+    <!-- Ranking: only for org_admin in SOP -->
+    <div class="ranking-section hidden" id="sop-ranking"></div>
+    <!-- Trend: only for member in SOP -->
+    <div class="trend-section hidden" id="sop-trend"></div>
+    <div id="sop-list"><div class="empty-state"><div class="icon">📋</div><p>加载中...</p></div></div>
   </div>
 
   <!-- Partner Panel -->
   <div class="panel" id="panel-partner">
     <div class="stats-row" id="partner-stats"></div>
-    <div class="filter-row">
+    <!-- View Toggle: only for super_admin -->
+    <div class="view-toggle hidden" id="partner-view-toggle">
+      <button class="view-toggle-btn active" data-view="group" onclick="switchPartnerView('group')">按机构分组</button>
+      <button class="view-toggle-btn" data-view="list" onclick="switchPartnerView('list')">平铺列表</button>
+    </div>
+    <div class="filter-row" id="partner-filter-row">
       <span class="filter-label">筛选：</span>
       <select id="partner-filter-org" onchange="renderPartner()"><option value="">全部机构</option></select>
       <select id="partner-filter-month" onchange="renderPartner()"><option value="">全部月份</option></select>
     </div>
-    <div id="partner-list"><div class="empty-state"><div class="icon">🏢</div><p>加载中…</p></div></div>
+    <!-- Ranking: only for org_admin in Partner -->
+    <div class="ranking-section hidden" id="partner-ranking"></div>
+    <div id="partner-list"><div class="empty-state"><div class="icon">🏢</div><p>加载中...</p></div></div>
   </div>
 </main>
 
@@ -379,12 +569,15 @@ tbody tr:hover { background: rgba(45,106,106,0.03); }
 // ═══════════ Constants ═══════════
 // 云端 SCF 中继地址（24小时在线，电脑关机也可用）
 const SCF_URL = 'https://1430780242-3fy7xopyvy.ap-shanghai.tencentscf.com';
+const FORM_URL = 'https://zhiminrice.github.io/peipao-form/';
 
 // ═══════════ State ═══════════
 let sopRecords = [];
 let partnerRecords = [];
 let authToken = null;
 let currentUser = null; // { token, role, org, name }
+let sopViewMode = 'group'; // 'group' or 'list' (only for super_admin)
+let partnerViewMode = 'group'; // 'group' or 'list' (only for super_admin)
 
 // ── Role Display Mapping ──
 const ROLE_LABEL = {
@@ -423,6 +616,61 @@ function showAppScreen() {
   document.getElementById('user-name-display').textContent = currentUser.name || '';
   document.getElementById('user-org-display').textContent = currentUser.org || '';
   document.getElementById('user-role-display').textContent = ROLE_LABEL[currentUser.role] || currentUser.role || '';
+
+  // Apply role-based UI adjustments
+  applyRoleUI();
+}
+
+function applyRoleUI() {
+  const role = currentUser.role;
+  const org = currentUser.org;
+  const name = currentUser.name;
+
+  // Super admin: show view toggle + export org summary button
+  if (role === 'super_admin') {
+    document.getElementById('sop-view-toggle').classList.remove('hidden');
+    document.getElementById('partner-view-toggle').classList.remove('hidden');
+    document.getElementById('btn-export-org').classList.remove('hidden');
+  }
+
+  // Org admin: lock org filter, show ranking, show export org summary
+  if (role === 'org_admin') {
+    document.getElementById('btn-export-org').classList.remove('hidden');
+
+    // Lock SOP org-like filter (person filter becomes locked to org members)
+    // Lock Partner org filter
+    const partnerOrgFilter = document.getElementById('partner-filter-org');
+    partnerOrgFilter.disabled = true;
+    partnerOrgFilter.value = org;
+    // Hide the org filter label+select for partner since it's locked
+    // Instead, we keep it visible but disabled so user sees they're locked to their org
+    partnerOrgFilter.style.opacity = '0.7';
+
+    // For SOP: lock person filter to org members
+    // We'll handle this in renderSOP by filtering persons by org
+
+    // Show ranking sections
+    document.getElementById('sop-ranking').classList.remove('hidden');
+    document.getElementById('partner-ranking').classList.remove('hidden');
+  }
+
+  // Member: hide unnecessary filters, show trend, hide export org summary
+  if (role === 'member') {
+    // Hide SOP filters except month
+    const sopCourse = document.getElementById('sop-filter-course');
+    const sopPerson = document.getElementById('sop-filter-person');
+    const sopName = document.getElementById('sop-filter-name');
+    sopCourse.classList.add('hidden');
+    sopPerson.classList.add('hidden');
+    sopName.classList.add('hidden');
+
+    // Hide Partner org filter
+    const partnerOrgFilter = document.getElementById('partner-filter-org');
+    partnerOrgFilter.classList.add('hidden');
+
+    // Show trend
+    document.getElementById('sop-trend').classList.remove('hidden');
+  }
 }
 
 async function loadOrgsForLogin() {
@@ -454,7 +702,7 @@ async function doLogin() {
   if (!pin || pin.length !== 4 || !/^\d{4}$/.test(pin)) { errEl.textContent = '请输入4位数字PIN'; return; }
 
   btn.disabled = true;
-  btn.textContent = '登录中…';
+  btn.textContent = '登录中...';
 
   try {
     const resp = await fetch(SCF_URL + '/login', {
@@ -512,7 +760,14 @@ document.addEventListener('DOMContentLoaded', function() {
 // ═══════════ Fetch ═══════════
 async function loadAll() {
   if (!authToken) return;
-  showToast('刷新中…');
+
+  // Show refresh indicator in header
+  const indicator = document.getElementById('refresh-indicator');
+  const label = document.getElementById('refresh-label');
+  indicator.textContent = '正在刷新...';
+  indicator.classList.add('show');
+  label.textContent = '';
+
   try {
     const [sopRes, partnerRes] = await Promise.all([
       fetch(SCF_URL + '/sop-records?token=' + encodeURIComponent(authToken)),
@@ -524,8 +779,67 @@ async function loadAll() {
     partnerRecords = partnerJson.records || [];
     renderSOP();
     renderPartner();
-    showToast('✅ 数据已刷新');
-  } catch(e) { showToast('❌ 加载失败：' + e.message); }
+
+    // Show "updated" for 2s then hide
+    indicator.textContent = '已更新';
+    setTimeout(function() {
+      indicator.classList.remove('show');
+      label.textContent = '⟳ 刷新';
+    }, 2000);
+  } catch(e) {
+    indicator.textContent = '刷新失败';
+    setTimeout(function() {
+      indicator.classList.remove('show');
+      label.textContent = '⟳ 刷新';
+    }, 2000);
+  }
+}
+
+// ═══════════ Helper: Get filtered records for current role ═══════════
+function getRoleFilteredRecords(records) {
+  const role = currentUser.role;
+  if (role === 'super_admin') return records;
+  if (role === 'org_admin') return records.filter(r => (r.org || '') === currentUser.org);
+  if (role === 'member') return records.filter(r => (r.name || '') === currentUser.name);
+  return records;
+}
+
+// ═══════════ Helper: Get current SOP filtered data (respecting role + UI filters) ═══════════
+function getSOPFiltered() {
+  const courseFilter = document.getElementById('sop-filter-course').value;
+  const monthFilter = document.getElementById('sop-filter-month').value;
+  const personFilter = document.getElementById('sop-filter-person').value;
+  const nameFilter = document.getElementById('sop-filter-name').value.toLowerCase();
+
+  // First, role-based filter
+  let filtered = getRoleFilteredRecords(sopRecords);
+
+  // org_admin: lock person filter to org members
+  if (currentUser.role === 'org_admin') {
+    const orgMembers = [...new Set(filtered.map(r => r.name).filter(Boolean))].sort();
+    // Ensure person filter only shows org members
+    // (applied in renderSOP filter population)
+  }
+
+  if (courseFilter) filtered = filtered.filter(r => r.course === courseFilter);
+  if (monthFilter) filtered = filtered.filter(r => r.date && r.date.startsWith(monthFilter));
+  if (personFilter) filtered = filtered.filter(r => (r.name||'') === personFilter);
+  if (nameFilter) filtered = filtered.filter(r => (r.names||'').toLowerCase().includes(nameFilter));
+
+  return filtered;
+}
+
+// ═══════════ Helper: Get current Partner filtered data ═══════════
+function getPartnerFiltered() {
+  const orgFilter = document.getElementById('partner-filter-org').value;
+  const monthFilter = document.getElementById('partner-filter-month').value;
+
+  let filtered = getRoleFilteredRecords(partnerRecords);
+
+  if (orgFilter) filtered = filtered.filter(r => (r.org||r.name||'') === orgFilter || (r.name||'') === orgFilter);
+  if (monthFilter) filtered = filtered.filter(r => r.month && r.month.startsWith(monthFilter));
+
+  return filtered;
 }
 
 // ═══════════ SOP Rendering ═══════════
@@ -545,7 +859,7 @@ const SOP_LABELS = {
     '告知就近分享会信息','引导群内公开复盘（可选）','自办线上分享会（可选）'
   ],
   com: [
-    '建群统一命名」「包老师课程共修群','迎新欢迎+说明群规','带头示范分享',
+    '建群统一命名」包老师课程共修群','迎新欢迎+说明群规','带头示范分享',
     '不机械搬运+回应分享','守护群纯净','节日问候/发红包'
   ],
   home: ['每周一提醒分享会','每周五转发答疑链接','按通知对接包老师答疑']
@@ -553,17 +867,26 @@ const SOP_LABELS = {
 
 function getSOPKey(sec, idx) { return sec + '_' + idx; }
 
-function renderSOP() {
-  const courseFilter = document.getElementById('sop-filter-course').value;
-  const monthFilter = document.getElementById('sop-filter-month').value;
-  const personFilter = document.getElementById('sop-filter-person').value;
-  const nameFilter = document.getElementById('sop-filter-name').value.toLowerCase();
+function switchSOPView(mode) {
+  sopViewMode = mode;
+  document.querySelectorAll('#sop-view-toggle .view-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === mode);
+  });
+  renderSOP();
+}
 
-  let filtered = sopRecords;
-  if (courseFilter) filtered = filtered.filter(r => r.course === courseFilter);
-  if (monthFilter) filtered = filtered.filter(r => r.date && r.date.startsWith(monthFilter));
-  if (personFilter) filtered = filtered.filter(r => (r.name||'') === personFilter);
-  if (nameFilter) filtered = filtered.filter(r => (r.names||'').toLowerCase().includes(nameFilter));
+function switchPartnerView(mode) {
+  partnerViewMode = mode;
+  document.querySelectorAll('#partner-view-toggle .view-toggle-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.view === mode);
+  });
+  renderPartner();
+}
+
+function renderSOP() {
+  const role = currentUser ? currentUser.role : '';
+  const roleFiltered = getRoleFilteredRecords(sopRecords);
+  const filtered = getSOPFiltered();
 
   // Stats
   const totalChecked = filtered.reduce((sum, r) => {
@@ -572,14 +895,27 @@ function renderSOP() {
   const totalPossible = filtered.reduce((sum, r) => sum + Object.keys(r.checks||{}).length, 0);
   const pct = totalPossible ? Math.round(totalChecked / totalPossible * 100) : 0;
 
-  // Populate filters
-  const courses = [...new Set(sopRecords.map(r => r.course).filter(Boolean))];
-  const months = [...new Set(sopRecords.map(r => (r.date||'').substring(0,7)).filter(Boolean))].sort().reverse();
-  const persons = [...new Set(sopRecords.map(r => r.name).filter(Boolean))].sort();
-  document.getElementById('sop-filter-course').innerHTML = '<option value="">全部课程</option>' + courses.map(c => `<option value="${c}">${c}</option>`).join('');
-  document.getElementById('sop-filter-month').innerHTML = '<option value="">全部月份</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
-  document.getElementById('sop-filter-person').innerHTML = '<option value="">全部执行人</option>' + persons.map(p => `<option value="${p}">${p}</option>`).join('');
+  // Populate filters (from role-filtered data)
+  const courses = [...new Set(roleFiltered.map(r => r.course).filter(Boolean))];
+  const months = [...new Set(roleFiltered.map(r => (r.date||'').substring(0,7)).filter(Boolean))].sort().reverse();
+  let persons = [...new Set(roleFiltered.map(r => r.name).filter(Boolean))].sort();
 
+  const courseEl = document.getElementById('sop-filter-course');
+  const monthEl = document.getElementById('sop-filter-month');
+  const personEl = document.getElementById('sop-filter-person');
+  const savedCourse = courseEl.value;
+  const savedMonth = monthEl.value;
+  const savedPerson = personEl.value;
+
+  courseEl.innerHTML = '<option value="">全部课程</option>' + courses.map(c => `<option value="${c}">${c}</option>`).join('');
+  monthEl.innerHTML = '<option value="">全部月份</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
+  personEl.innerHTML = '<option value="">全部执行人</option>' + persons.map(p => `<option value="${p}">${p}</option>`).join('');
+
+  courseEl.value = savedCourse;
+  monthEl.value = savedMonth;
+  personEl.value = savedPerson;
+
+  // Stats cards
   document.getElementById('sop-stats').innerHTML = `
     <div class="stat-card">
       <div class="stat-value">${filtered.length}</div>
@@ -599,25 +935,105 @@ function renderSOP() {
     </div>
   `;
 
+  // Ranking for org_admin
+  if (role === 'org_admin') {
+    renderSOPRanking(roleFiltered);
+  }
+
+  // Trend for member
+  if (role === 'member') {
+    renderSOPTrend(roleFiltered);
+  }
+
   const list = document.getElementById('sop-list');
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>暂无记录</p></div>';
+
+  // Empty state with role-specific messages
+  if (!roleFiltered.length) {
+    const emptyMsgs = {
+      super_admin: '暂无提交记录，请通知合作伙伴开始填写',
+      org_admin: '本机构暂无提交记录，请提醒成员开始填写',
+      member: ''
+    };
+    if (role === 'member') {
+      list.innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>你还没有提交过记录，去填写表单吧</p><a class="empty-link" href="${FORM_URL}" target="_blank">前往填写</a></div>`;
+    } else {
+      list.innerHTML = `<div class="empty-state"><div class="icon">📋</div><p>${emptyMsgs[role]}</p></div>`;
+    }
     return;
   }
 
-  list.innerHTML = filtered.map((r, ri) => {
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>没有匹配的记录，请调整筛选条件</p></div>';
+    return;
+  }
+
+  // Super admin: group view by default
+  if (role === 'super_admin' && sopViewMode === 'group') {
+    renderSOPGroupView(filtered, list);
+  } else {
+    renderSOPListView(filtered, list);
+  }
+}
+
+function renderSOPGroupView(filtered, listEl) {
+  // Group by org
+  const groups = {};
+  filtered.forEach(r => {
+    const org = r.org || '未归属';
+    if (!groups[org]) groups[org] = [];
+    groups[org].push(r);
+  });
+
+  let html = '';
+  Object.keys(groups).sort().forEach(org => {
+    const records = groups[org];
+    const persons = new Set(records.map(r => r.name).filter(Boolean));
+    const totalChecked = records.reduce((s, r) => s + Object.values(r.checks||{}).filter(Boolean).length, 0);
+    const totalPossible = records.reduce((s, r) => s + Object.keys(r.checks||{}).length, 0);
+    const avgPct = totalPossible ? Math.round(totalChecked / totalPossible * 100) : 0;
+    const latestTime = records.reduce((latest, r) => {
+      const t = r._submittedAt ? new Date(r._submittedAt).getTime() : 0;
+      return t > latest ? t : latest;
+    }, 0);
+    const latestStr = latestTime ? new Date(latestTime).toLocaleString('zh-CN') : '-';
+
+    html += `<div class="org-summary-card" onclick="toggleOrgDetail(this, 'sop-${encodeURIComponent(org)}')">
+      <div class="org-summary-header">
+        <h4>${org}</h4>
+        <span class="expand-icon">▼</span>
+      </div>
+      <div class="org-summary-stats">
+        <span>👥 ${persons.size}人</span>
+        <span>📊 平均完成率 ${avgPct}%</span>
+        <span>🕐 ${latestStr}</span>
+      </div>
+      <div class="org-detail-records" id="sop-${encodeURIComponent(org)}" style="display:none;">
+        ${renderSOPCards(records)}
+      </div>
+    </div>`;
+  });
+
+  listEl.innerHTML = html;
+}
+
+function renderSOPListView(filtered, listEl) {
+  listEl.innerHTML = renderSOPCards(filtered);
+}
+
+function renderSOPCards(records) {
+  return records.map((r, ri) => {
     const checks = r.checks || {};
     const total = Object.keys(checks).length;
     const done = Object.values(checks).filter(Boolean).length;
     const scoreClass = done/total >= 0.8 ? 'good' : done/total >= 0.5 ? 'warn' : 'bad';
 
     function sopSection(sec, labels) {
+      const missed = labels.filter((l, i) => !checks[getSOPKey(sec, i)]);
+      if (!missed.length) return '';
       return `
         <div class="sop-section-title">${sec==='pre'?'📍 课前准备':sec==='mid'?'🎯 课中执行':sec==='post'?'💌 课后跟进':sec==='com'?'👥 社群运营':'🏠 家园支持'}</div>
-        ${labels.map((l,i) => {
-          const key = getSOPKey(sec, i);
-          const isDone = checks[key];
-          return `<div class="sop-item"><div class="sop-dot ${isDone?'done':'miss'}"></div> ${l}</div>`;
+        ${missed.map((l, i) => {
+          return `<div class="sop-item"><div class="sop-dot miss"></div> ${l}</div>`;
         }).join('')}
       `;
     }
@@ -648,6 +1064,83 @@ function renderSOP() {
   }).join('');
 }
 
+// Toggle org detail expansion
+function toggleOrgDetail(cardEl, detailId) {
+  const detail = document.getElementById(detailId);
+  const isExpanded = cardEl.classList.contains('expanded');
+  if (isExpanded) {
+    cardEl.classList.remove('expanded');
+    detail.style.display = 'none';
+  } else {
+    cardEl.classList.add('expanded');
+    detail.style.display = 'block';
+  }
+}
+
+// ═══════════ SOP Ranking (org_admin) ═══════════
+function renderSOPRanking(records) {
+  const personStats = {};
+  records.forEach(r => {
+    const name = r.name || '未知';
+    if (!personStats[name]) personStats[name] = { total: 0, done: 0 };
+    const checks = r.checks || {};
+    personStats[name].total += Object.keys(checks).length;
+    personStats[name].done += Object.values(checks).filter(Boolean).length;
+  });
+
+  // Sort by completion rate desc
+  const ranked = Object.entries(personStats).map(([name, s]) => ({
+    name, pct: s.total ? Math.round(s.done / s.total * 100) : 0, total: s.total, done: s.done
+  })).sort((a, b) => b.pct - a.pct);
+
+  const el = document.getElementById('sop-ranking');
+  if (!ranked.length) { el.classList.add('hidden'); return; }
+
+  el.innerHTML = `<h4>📊 本机构执行人排行（按完成率）</h4>` +
+    ranked.map((p, i) => {
+      const numClass = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
+      return `<div class="ranking-item">
+        <div class="ranking-num ${numClass}">${i + 1}</div>
+        <div class="ranking-name">${p.name}</div>
+        <div class="ranking-bar-wrap"><div class="ranking-bar" style="width:${p.pct}%"></div></div>
+        <div class="ranking-pct">${p.pct}%</div>
+      </div>`;
+    }).join('');
+}
+
+// ═══════════ SOP Trend (member) ═══════════
+function renderSOPTrend(records) {
+  const el = document.getElementById('sop-trend');
+  if (!records.length) { el.classList.add('hidden'); return; }
+
+  // Sort by date desc, take last 5
+  const sorted = [...records].sort((a, b) => {
+    const da = a._submittedAt ? new Date(a._submittedAt).getTime() : 0;
+    const db = b._submittedAt ? new Date(b._submittedAt).getTime() : 0;
+    return da - db; // oldest first for chart left-to-right
+  });
+  const recent = sorted.slice(-5);
+
+  const data = recent.map(r => {
+    const checks = r.checks || {};
+    const total = Object.keys(checks).length;
+    const done = Object.values(checks).filter(Boolean).length;
+    return {
+      label: r.date ? r.date.substring(5) : '',
+      pct: total ? Math.round(done / total * 100) : 0
+    };
+  });
+
+  el.innerHTML = `<h4>📈 个人完成率趋势（最近${data.length}次）</h4>
+    <div class="trend-chart">
+      ${data.map(d => `<div class="trend-col">
+        <div class="trend-value">${d.pct}%</div>
+        <div class="trend-bar-wrap"><div class="trend-bar" style="height:${Math.max(d.pct, 2)}%"></div></div>
+        <div class="trend-label">${d.label}</div>
+      </div>`).join('')}
+    </div>`;
+}
+
 // ═══════════ Partner Rendering ═══════════
 const PARTNER_EVAL_GROUPS = [
   { sec:'pre', title:'📍 课前必做', items:['建立陪伴联系','问候与温馨提示','一对一确认通知','关心行程','转发到达指引','转发预习内容','对齐上课意义','告知升级政策'] },
@@ -660,21 +1153,30 @@ const BONUS_LABELS = [
 ];
 
 function renderPartner() {
-  const orgFilter = document.getElementById('partner-filter-org').value;
-  const monthFilter = document.getElementById('partner-filter-month').value;
+  const role = currentUser ? currentUser.role : '';
+  const roleFiltered = getRoleFilteredRecords(partnerRecords);
+  const filtered = getPartnerFiltered();
 
-  let filtered = partnerRecords;
-  if (orgFilter) filtered = filtered.filter(r => (r.org||r.name||'') === orgFilter || (r.name||'') === orgFilter);
-  if (monthFilter) filtered = filtered.filter(r => r.month && r.month.startsWith(monthFilter));
-
-  // Populate filters
-  const orgs = [...new Set(partnerRecords.map(r => r.org||r.name||'').filter(Boolean))];
-  const names = [...new Set(partnerRecords.map(r => r.name||'').filter(Boolean))];
-  const months = [...new Set(partnerRecords.map(r => (r.month||'').substring(0,7)).filter(Boolean))].sort().reverse();
+  // Populate filters (from role-filtered data)
+  const orgs = [...new Set(roleFiltered.map(r => r.org||r.name||'').filter(Boolean))];
+  const months = [...new Set(roleFiltered.map(r => (r.month||'').substring(0,7)).filter(Boolean))].sort().reverse();
   const uniqueOrgs = orgs.length || (new Set(filtered.map(r=>r.org).filter(Boolean))).size;
 
-  document.getElementById('partner-filter-org').innerHTML = '<option value="">全部机构</option>' + orgs.map(o => `<option value="${o}">${o}</option>`).join('');
-  document.getElementById('partner-filter-month').innerHTML = '<option value="">全部月份</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
+  const orgEl = document.getElementById('partner-filter-org');
+  const monthEl = document.getElementById('partner-filter-month');
+  const savedOrg = orgEl.value;
+  const savedMonth = monthEl.value;
+
+  orgEl.innerHTML = '<option value="">全部机构</option>' + orgs.map(o => `<option value="${o}">${o}</option>`).join('');
+  monthEl.innerHTML = '<option value="">全部月份</option>' + months.map(m => `<option value="${m}">${m}</option>`).join('');
+
+  // Restore saved values
+  if (role === 'org_admin') {
+    orgEl.value = currentUser.org;
+  } else {
+    orgEl.value = savedOrg;
+  }
+  monthEl.value = savedMonth;
 
   // Stats
   const totalDo = filtered.reduce((sum,r) => {
@@ -695,17 +1197,92 @@ function renderPartner() {
     </div>
   `;
 
+  // Ranking for org_admin
+  if (role === 'org_admin') {
+    renderPartnerRanking(roleFiltered);
+  }
+
   const list = document.getElementById('partner-list');
-  if (!filtered.length) {
-    list.innerHTML = '<div class="empty-state"><div class="icon">🏢</div><p>暂无记录</p></div>';
+
+  // Empty state with role-specific messages
+  if (!roleFiltered.length) {
+    const emptyMsgs = {
+      super_admin: '暂无提交记录，请通知合作伙伴开始填写',
+      org_admin: '本机构暂无提交记录，请提醒成员开始填写',
+      member: ''
+    };
+    if (role === 'member') {
+      list.innerHTML = `<div class="empty-state"><div class="icon">🏢</div><p>你还没有提交过记录，去填写表单吧</p><a class="empty-link" href="${FORM_URL}" target="_blank">前往填写</a></div>`;
+    } else {
+      list.innerHTML = `<div class="empty-state"><div class="icon">🏢</div><p>${emptyMsgs[role]}</p></div>`;
+    }
     return;
   }
 
-  list.innerHTML = filtered.map((r, ri) => {
+  if (!filtered.length) {
+    list.innerHTML = '<div class="empty-state"><div class="icon">🏢</div><p>没有匹配的记录，请调整筛选条件</p></div>';
+    return;
+  }
+
+  // Super admin: group view by default
+  if (role === 'super_admin' && partnerViewMode === 'group') {
+    renderPartnerGroupView(filtered, list);
+  } else {
+    renderPartnerListView(filtered, list);
+  }
+}
+
+function renderPartnerGroupView(filtered, listEl) {
+  const groups = {};
+  filtered.forEach(r => {
+    const org = r.org || r.name || '未归属';
+    if (!groups[org]) groups[org] = [];
+    groups[org].push(r);
+  });
+
+  let html = '';
+  Object.keys(groups).sort().forEach(org => {
+    const records = groups[org];
+    const persons = new Set(records.map(r => r.name).filter(Boolean));
+    const totalDo = records.reduce((s, r) => s + Object.values(r.evals||{}).filter(v => v.value === 'do').length, 0);
+    const totalEval = records.reduce((s, r) => s + Object.keys(r.evals||{}).length, 0);
+    const avgPct = totalEval ? Math.round(totalDo / totalEval * 100) : 0;
+    const latestTime = records.reduce((latest, r) => {
+      const t = r._submittedAt ? new Date(r._submittedAt).getTime() : 0;
+      return t > latest ? t : latest;
+    }, 0);
+    const latestStr = latestTime ? new Date(latestTime).toLocaleString('zh-CN') : '-';
+
+    html += `<div class="org-summary-card" onclick="toggleOrgDetail(this, 'partner-${encodeURIComponent(org)}')">
+      <div class="org-summary-header">
+        <h4>${org}</h4>
+        <span class="expand-icon">▼</span>
+      </div>
+      <div class="org-summary-stats">
+        <span>👥 ${persons.size}人</span>
+        <span>📊 平均完成率 ${avgPct}%</span>
+        <span>🕐 ${latestStr}</span>
+      </div>
+      <div class="org-detail-records" id="partner-${encodeURIComponent(org)}" style="display:none;">
+        ${renderPartnerCards(records)}
+      </div>
+    </div>`;
+  });
+
+  listEl.innerHTML = html;
+}
+
+function renderPartnerListView(filtered, listEl) {
+  listEl.innerHTML = renderPartnerCards(filtered);
+}
+
+function renderPartnerCards(records) {
+  return records.map((r, ri) => {
     const evals = r.evals || {};
     const totalDo = Object.values(evals).filter(v => v.value === 'do').length;
     const total = Object.keys(evals).length;
     const scoreClass = totalDo/total >= 0.8 ? 'good' : totalDo/total >= 0.5 ? 'warn' : 'bad';
+    const histId = 'hist-' + ri + '-' + Date.now();
 
     return `
     <div class="record-card" style="animation-delay:${ri*0.04}s">
@@ -719,36 +1296,138 @@ function renderPartner() {
         </div>
         <div class="record-score ${scoreClass}">${totalDo}/${total} 做到</div>
       </div>
-      ${PARTNER_EVAL_GROUPS.map(g => `
+      ${PARTNER_EVAL_GROUPS.map(g => {
+        const missedItems = g.items.map((item,i) => {
+          const ev = evals[g.sec+'_eval_'+i] || {};
+          return { item, ev, v: ev.value, idx: i };
+        }).filter(x => x.v !== 'do');
+        if (!missedItems.length) return '';
+        return `
         <div style="font-size:0.78rem;font-weight:700;color:var(--accent-teal);margin-top:0.5rem;margin-bottom:0.25rem;">${g.title}</div>
         <div class="partner-eval-grid">
-          ${g.items.map((item,i) => {
-            const ev = evals[g.sec+'_eval_'+i] || {};
-            const v = ev.value;
-            const cls = v==='do'?'do':v==='part'?'part':v==='not'?'not':'';
-            const label = v==='do'?'✓ 做到':v==='part'?'△ 偶尔':'✗ 还没做';
+          ${missedItems.map(({item, ev, v, idx}) => {
+            const cls = v==='part'?'part':v==='not'?'not':'';
+            const label = v==='part'?'△ 偶尔':v==='not'?'✗ 还没做':'- 未评';
             return `<div class="partner-eval-item">
               <span class="label">${item}</span>
-              <span class="badge ${cls}">${label||'未评'}</span>
+              <span class="badge ${cls}">${label}</span>
             </div>`;
           }).join('')}
-        </div>
-      `).join('')}
+        </div>`;
+      }).join('')}
       ${(r.bonus||[]).length ? `<div style="font-size:0.78rem;font-weight:700;color:var(--accent-gold);margin-top:0.5rem;">✨ 增值项</div><div style="font-size:0.78rem;color:var(--ink2);margin-top:0.25rem;">${r.bonus.map(i=>BONUS_LABELS[i]).join('、')}</div>` : ''}
       ${r.events ? `<div class="partner-text-block"><h4>📅 线下活动</h4><p>${r.events.replace(/\n/g,'<br>')}</p></div>` : ''}
       ${r.best ? `<div class="partner-text-block"><h4>💡 印象最深的一次陪跑</h4><p>${r.best}</p></div>` : ''}
       ${r.blocker ? `<div class="partner-text-block" style="border-left-color:var(--accent-warm)"><h4>🚧 最大卡点</h4><p>${r.blocker}</p></div>` : ''}
       ${r.support ? `<div class="partner-text-block" style="border-left-color:var(--accent-teal)"><h4>🙏 希望获得的支持</h4><p>${r.support}</p></div>` : ''}
+      <button class="history-toggle" onclick="togglePartnerHistory(this, '${escapeAttr(r._course||r.month||'')}', '${escapeAttr(r.org||'')}', '${escapeAttr(r.name||'')}')">
+        📜 查看修改历史
+      </button>
+      <div class="history-panel" id="hist-panel-${ri}"></div>
     </div>`;
   }).join('');
 }
 
-// ═══════════ Export ═══════════
-function exportCSV() {
+// Escape single quotes for inline HTML attributes
+function escapeAttr(str) {
+  return str.replace(/'/g, "\\'").replace(/"/g, '&quot;');
+}
+
+// Toggle partner history panel
+async function togglePartnerHistory(btn, course, org, name) {
+  const panel = btn.nextElementSibling;
+  const isShowing = panel.classList.contains('show');
+
+  if (isShowing) {
+    panel.classList.remove('show');
+    panel.innerHTML = '';
+    btn.textContent = '📜 查看修改历史';
+    return;
+  }
+
+  btn.textContent = '📜 加载中...';
+
+  try {
+    const params = new URLSearchParams({
+      token: authToken,
+      course: course,
+      org: org,
+      name: name
+    });
+    const resp = await fetch(SCF_URL + '/partner-history?' + params.toString());
+    const data = await resp.json();
+    const history = data.records || [];
+
+    if (!history.length) {
+      panel.innerHTML = '<p style="font-size:0.78rem;color:var(--muted);">暂无修改历史</p>';
+    } else {
+      // Sort by version desc (newest first)
+      history.sort((a, b) => (b._version || 0) - (a._version || 0));
+
+      panel.innerHTML = `<h5>修改历史（共${history.length}个版本）</h5>` +
+        history.map(h => {
+          const evals = h.evals || {};
+          const doCount = Object.values(evals).filter(v => v.value === 'do').length;
+          const totalCount = Object.keys(evals).length;
+          const pct = totalCount ? Math.round(doCount / totalCount * 100) : 0;
+          const isLatest = h._is_latest;
+          const time = h._submittedAt ? new Date(h._submittedAt).toLocaleString('zh-CN') : '-';
+          const version = h._version || 1;
+
+          return `<div class="history-item ${isLatest ? 'latest' : ''}">
+            <div class="hist-ver">版本 ${version}${isLatest ? ' (当前)' : ''}<span>${time}</span></div>
+            <div class="hist-summary">做到 ${doCount}/${totalCount}（${pct}%）· ${h.classes||0}次开课 · ${h.students||0}位学员${h.note ? ' · ' + h.note : ''}</div>
+          </div>`;
+        }).join('');
+    }
+
+    panel.classList.add('show');
+    btn.textContent = '▲ 收起修改历史';
+  } catch(e) {
+    panel.innerHTML = '<p style="font-size:0.78rem;color:var(--red-soft);">加载失败：' + e.message + '</p>';
+    panel.classList.add('show');
+    btn.textContent = '▲ 收起修改历史';
+  }
+}
+
+// ═══════════ Partner Ranking (org_admin) ═══════════
+function renderPartnerRanking(records) {
+  const personStats = {};
+  records.forEach(r => {
+    const name = r.name || '未知';
+    if (!personStats[name]) personStats[name] = { total: 0, done: 0 };
+    const evals = r.evals || {};
+    personStats[name].total += Object.keys(evals).length;
+    personStats[name].done += Object.values(evals).filter(v => v.value === 'do').length;
+  });
+
+  const ranked = Object.entries(personStats).map(([name, s]) => ({
+    name, pct: s.total ? Math.round(s.done / s.total * 100) : 0, total: s.total, done: s.done
+  })).sort((a, b) => b.pct - a.pct);
+
+  const el = document.getElementById('partner-ranking');
+  if (!ranked.length) { el.classList.add('hidden'); return; }
+
+  el.innerHTML = `<h4>📊 本机构人员排行（按做到占比）</h4>` +
+    ranked.map((p, i) => {
+      const numClass = i === 0 ? 'top1' : i === 1 ? 'top2' : i === 2 ? 'top3' : '';
+      return `<div class="ranking-item">
+        <div class="ranking-num ${numClass}">${i + 1}</div>
+        <div class="ranking-name">${p.name}</div>
+        <div class="ranking-bar-wrap"><div class="ranking-bar" style="width:${p.pct}%"></div></div>
+        <div class="ranking-pct">${p.pct}%</div>
+      </div>`;
+    }).join('');
+}
+
+// ═══════════ Export (filtered) ═══════════
+function exportFilteredCSV() {
   const activeTab = document.querySelector('.tab-btn.active').dataset.tab;
   let records, filename;
+
   if (activeTab === 'sop') {
-    records = sopRecords; filename = '陪跑执行自检记录.csv';
+    records = getSOPFiltered();
+    filename = '陪跑执行自检记录.csv';
     let csv = '\uFEFF日期,课程,机构,执行人,学员数,学员姓名,总项,已完成,完成率,提交时间,备注\n';
     records.forEach(r => {
       const total = Object.keys(r.checks||{}).length;
@@ -757,7 +1436,8 @@ function exportCSV() {
     });
     downloadCSV(csv, filename);
   } else {
-    records = partnerRecords; filename = '合作伙伴月度反馈.csv';
+    records = getPartnerFiltered();
+    filename = '合作伙伴月度反馈.csv';
     let csv = '\uFEFF月份,姓名,机构,开课次数,学员数,做到,偶尔部分,还没做,总数,做到占比,提交时间,开课简记,最大卡点,希望支持\n';
     records.forEach(r => {
       const evs = Object.values(r.evals||{});
@@ -770,11 +1450,44 @@ function exportCSV() {
   }
 }
 
+// ═══════════ Export Org Summary ═══════════
+function exportOrgSummary() {
+  const roleFiltered = getRoleFilteredRecords(partnerRecords);
+  const groups = {};
+  roleFiltered.forEach(r => {
+    const org = r.org || r.name || '未归属';
+    if (!groups[org]) groups[org] = { records: [], totalDo: 0, totalEval: 0, classes: 0, students: 0 };
+    const g = groups[org];
+    g.records.push(r);
+    const evs = Object.values(r.evals||{});
+    g.totalDo += evs.filter(v => v.value === 'do').length;
+    g.totalEval += evs.length;
+    g.classes += parseInt(r.classes || 0);
+    g.students += parseInt(r.students || 0);
+  });
+
+  let csv = '\uFEFF机构,提交人数,提交次数,做到占比,累计开课次数,累计学员数,最近提交时间\n';
+  Object.keys(groups).sort().forEach(org => {
+    const g = groups[org];
+    const persons = new Set(g.records.map(r => r.name).filter(Boolean)).size;
+    const pct = g.totalEval ? Math.round(g.totalDo / g.totalEval * 100) : 0;
+    const latestTime = g.records.reduce((latest, r) => {
+      const t = r._submittedAt ? new Date(r._submittedAt).getTime() : 0;
+      return t > latest ? t : latest;
+    }, 0);
+    const latestStr = latestTime ? new Date(latestTime).toLocaleString('zh-CN') : '-';
+    csv += `${org},${persons},${g.records.length},${pct}%,${g.classes},${g.students},${latestStr}\n`;
+  });
+
+  downloadCSV(csv, '机构汇总数据.csv');
+}
+
 function downloadCSV(csv, filename) {
   const blob = new Blob([csv], {type:'text/csv;charset=utf-8'});
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a'); a.href = url; a.download = filename; a.click();
-  URL.revokeObjectURL(url); showToast('📥 导出成功');
+  URL.revokeObjectURL(url);
+  showToast('📥 导出成功');
 }
 
 // ═══════════ UI Helpers ═══════════
